@@ -20,7 +20,7 @@
 
 set -eu
 
-SITE_REPO="${SITE_REPO:-https://github.com/ru44/blackarch-website.git}"
+SITE_REPO="${SITE_REPO:-https://github.com/BlackArch/blackarch-website.git}"
 SITE_BRANCH="${SITE_BRANCH:-main}"
 SITE_DIR="${SITE_DIR:-${XDG_CACHE_HOME:-$HOME/.cache}/blackarch-website}"
 SITE_URL="${SITE_URL:-https://www.blackarch.org/}"

@@ -1,6 +1,6 @@
 Deploying the website
 =====================
-The website is built from https://github.com/ru44/blackarch-website (VitePress).
+The website is built from https://github.com/BlackArch/blackarch-website (VitePress).
 Changes to the pages go there.
 
 **./auto.sh** clones it, updates its tools list from the package database,
