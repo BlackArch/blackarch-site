@@ -7,9 +7,30 @@ Changes to the pages go there.
 builds it for https://www.blackarch.org/ and copies it to
 blackarch.org:/var/www/blackarch/ with rsync.
 
-Needs git, Node.js 22 or newer, pnpm 10 (`corepack enable`), tar and rsync.
-SITE_REPO, SITE_BRANCH, SITE_DIR, SITE_URL and DEST change the defaults (see
-the top of auto.sh).
+**./auto.sh launch** is for the first deploy. It checks the web root and the
+nginx clean URLs, builds, asks before changing anything, saves the pages it
+replaces in ~/blackarch-site-backup on the server, deploys, checks the live
+site, checks that strap.sh did not change and notifies search engines.
+
+**./auto.sh check** checks the live site: the new pages, the clean URLs, the
+repository files and the redirects.
+
+**./auto.sh rollback** puts back the pages saved by launch and removes what
+the new website added.
+
+Needs git, Node.js 22 or newer, pnpm 10 (`corepack enable`), tar, rsync, curl
+and sha256sum.
+
+Settings:
+
+    SITE_REPO    git repository of the website
+    SITE_BRANCH  branch to build (main)
+    SITE_DIR     build copy of the website (~/.cache/blackarch-website)
+    SITE_URL     address of the website (https://www.blackarch.org/)
+    FILES_URL    address of strap.sh and the repository (https://blackarch.org/)
+    DEST         web root (blackarch.org:/var/www/blackarch/)
+    BACKUP_DIR   backup of the old pages, on the server (~/blackarch-site-backup)
+    INDEXNOW     "no" skips notifying search engines after launch
 
 Never run rsync with --delete against /var/www/blackarch: the same folder holds
 the package repository, the ISOs, the keyring and strap.sh.
@@ -24,7 +45,8 @@ The links have no .html (/tools), so nginx has to look for tools.html:
 Old site
 ========
 The shell generator below is no longer used by auto.sh. To put the old site
-back: ./update-tools.sh && ./generate-site.sh && ./sync.sh
+back: ./auto.sh rollback, or rebuild it with
+./update-tools.sh && ./generate-site.sh && ./sync.sh
 
 Quick start (old site)
 ======================
