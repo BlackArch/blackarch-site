@@ -1,22 +1,4 @@
 #!/bin/sh
-# auto.sh - build the BlackArch website and copy it to blackarch.org
-#
-# The website is the VitePress project at SITE_REPO. This script fetches it,
-# updates its tools list from the BlackArch package database, builds it for
-# SITE_URL and copies it into the web root with rsync.
-#
-# The web root also holds the package repository, the ISOs, the keyring and
-# strap.sh, so rsync only adds and overwrites files there. Never add --delete.
-#
-# Needs: git, Node.js 22 or newer, pnpm 10 (`corepack enable`), tar, rsync.
-#
-# Settings, all optional:
-#   SITE_REPO    git repository of the website
-#   SITE_BRANCH  branch to build
-#   SITE_DIR     where the website is checked out and built (a build cache:
-#                local changes there are thrown away)
-#   SITE_URL     address the website is served from
-#   DEST         rsync destination, the web root
 
 set -eu
 
@@ -40,7 +22,6 @@ check_tools()
     die "Node.js 22 or newer is needed, found $(node --version)"
 }
 
-# a full clone: the build reads the git history for the "last updated" dates
 fetch_site()
 {
   if [ -d "$SITE_DIR/.git" ]; then
@@ -59,7 +40,7 @@ fetch_site()
 build_site()
 {
   cd "$SITE_DIR"
-  export HUSKY=0 # no git hooks in the build copy
+  export HUSKY=0
 
   msg 'installing dependencies'
   pnpm install --frozen-lockfile
@@ -71,7 +52,6 @@ build_site()
   SITE_URL="$SITE_URL" pnpm build
 }
 
-# --delete is left out on purpose: the web root is shared with the repository
 sync_site()
 {
   msg "copying to $DEST"
