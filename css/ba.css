@@ -514,3 +514,14 @@ h1 em .sw{background:linear-gradient(120deg,var(--red2),var(--gold));-webkit-bac
 
 /* ===== ambient living background (content pages) ===== */
 #amb{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* Recent contributors (home, under the team table) */
+.contrib{margin-top:56px}
+.contrib h3{font:700 clamp(1.3rem,2.4vw,1.8rem)/1.2 var(--display);letter-spacing:.02em;margin:0 0 10px;color:var(--text)}
+.contrib h3 em{font-style:normal;background:linear-gradient(90deg,var(--red2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.contrib .sub{margin:0 0 26px;max-width:62ch}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+.cgrid a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--bg1);border:1px solid var(--line2);border-radius:12px;color:var(--text);text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
+.cgrid a:hover{border-color:var(--red2);transform:translateY(-2px);background:rgba(224,41,63,.06)}
+.cgrid b{font:600 .92rem/1.2 var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cgrid span{font:500 .72rem/1 var(--display);letter-spacing:.08em;color:var(--mute);white-space:nowrap}

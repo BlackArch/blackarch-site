@@ -11,7 +11,7 @@ ARCH="x86_64"
 OUT="data/tools"
 
 # Remove previous file entry except the mirrors file
-find data ! -name 'mirrors' -type f -exec rm -f {} +
+find data ! -name 'mirrors' ! -name 'contributors' -type f -exec rm -f {} +
 
 make_tmp() {
   tmp=$(mktemp -d /tmp/blackarch.XXXXXXXXXXX)

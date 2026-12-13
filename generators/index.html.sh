@@ -1,5 +1,24 @@
 cat common/start-index
 
+# Recent contributors, from data/contributors (see update-contributors.sh)
+CONTRIB_BLOCK=""
+if [ -s data/contributors ]
+then
+  CONTRIB_COUNT="$(wc -l < data/contributors)"
+  CONTRIB_LINKS="$(while IFS='|' read -r login commits
+  do
+    [ "$commits" = 1 ] && unit=commit || unit=commits
+    printf '<a class="rv" href="https://github.com/%s" rel="noopener"><b>@%s</b><span>%s %s</span></a>\n' "$login" "$login" "$commits" "$unit"
+  done < data/contributors)"
+  CONTRIB_BLOCK="<div class=\"contrib\">
+      <h3 class=\"rv\">Recent <em>contributors</em></h3>
+      <p class=\"sub rv\">${CONTRIB_COUNT} people committed to the main BlackArch repositories over the last 12 months. Thank you.</p>
+      <div class=\"cgrid\">
+${CONTRIB_LINKS}
+      </div>
+    </div>"
+fi
+
 cat <<EOF
 <header class="hero" id="hero">
   <img class="emblem" src="images/logo/ba-logo.png" alt="" aria-hidden="true">
@@ -277,6 +296,7 @@ sudo ./strap.sh</div>
                             </table>
       </li></ul>
     </div>
+    ${CONTRIB_BLOCK}
   </div>
 </section>
 
