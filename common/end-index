@@ -1,23 +1,34 @@
-		<hr />
-        <!-- Footer -->
-		<footer>
-           <div class="row">
-                	<div id=socialfoot class="col-lg-12" itemscope itemtype="https://schema.org/Organization">
-			 	    <link itemprop="url" href="https://blackarch.org">
-			        <a itemprop="sameAs" href="https://github.com/BlackArch" title="Github" target=_blank><i class="fab fa-github fa-2x" aria-hidden="true"></i></a>
-			        <a itemprop="sameAs" href="https://twitter.com/blackarchlinux" title="Twitter" target=_blank><i class="fas fa-twitter fa-2x" aria-hidden="true"></i></a>
-					<a itemprop="sameAs" href="https://matrix.to/#/#BlackArch:matrix.org" title="Matrix" target=_blank><i class="fas fa-comments fa-2x" aria-hidden="true"></i></a>
-					<a itemprop="sameAs" href="https://blackarch.org/news.html" title="News" target=_blank><i class="fas fa-newspaper fa-2x" aria-hidden="true"></i></a>
-					<a itemprop="sameAs" href="https://blackarch.org/rss.xml" title="Rss" target=_blank><i class="fas fa-rss fa-2x" aria-hidden="true"></i></a>
-					<br><span itemprop="legalName">BlackArch Linux</span> <span>2013-2026</span>
-	            </div>
-            </div>
-        </footer>
+</main>
+<div id="lb" role="dialog" aria-label="Screenshot"><img alt=""></div>
+<footer class="foot" itemscope itemtype="https://schema.org/Organization">
+  <link itemprop="url" href="https://blackarch.org">
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <img src="images/logo/ba-logo.png" alt="BlackArch Linux">
+      <p>The reference penetration testing distribution, built on Arch Linux. Open source and maintained by volunteers since 2013.</p>
+      <div class="soc">
+        <a itemprop="sameAs" href="https://github.com/BlackArch" title="GitHub" target="_blank" rel="noopener"><i class="fab fa-github fa-lg" aria-hidden="true"></i><span class="sr-only">GitHub</span></a>
+        <a itemprop="sameAs" href="https://twitter.com/blackarchlinux" title="Twitter" target="_blank" rel="noopener"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i><span class="sr-only">Twitter</span></a>
+        <a itemprop="sameAs" href="https://matrix.to/#/#BlackArch:matrix.org" title="Matrix" target="_blank" rel="noopener"><i class="fas fa-comments fa-lg" aria-hidden="true"></i><span class="sr-only">Matrix</span></a>
+        <a itemprop="sameAs" href="https://blackarch.org/news.html" title="News"><i class="fas fa-newspaper fa-lg" aria-hidden="true"></i><span class="sr-only">News</span></a>
+        <a itemprop="sameAs" href="https://blackarch.org/rss.xml" title="RSS"><i class="fas fa-rss fa-lg" aria-hidden="true"></i><span class="sr-only">RSS</span></a>
+      </div>
     </div>
-    <!-- /.container -->
-    <!-- Javascript -->
-    <script type="text/javascript" src="js/jquery.js"></script>
-    <script type="text/javascript" src="js/bootstrap.min.js"></script>
-	<script type="text/javascript" src="js/blackarch.js"></script>
+    <div class="fcol"><h4>Project</h4>
+      <a href="downloads.html">Downloads</a><a href="blackarch-install.html">Install tutorial</a><a href="guide.html">Guide</a><a href="faq.html">FAQ</a><a href="donate.html">Donate</a>
+    </div>
+    <div class="fcol"><h4>Arsenal</h4>
+      <a href="tools.html">All tools</a><a href="webapp.html">Web applications</a><a href="scanner.html">Scanners</a><a href="exploitation.html">Exploitation</a><a href="forensic.html">Forensics</a>
+    </div>
+    <div class="fcol"><h4>Community</h4>
+      <a href="https://github.com/BlackArch/blackarch/issues" target="_blank" rel="noopener">Issue tracker</a><a href="https://matrix.to/#/#BlackArch:matrix.org" target="_blank" rel="noopener">Matrix</a><a href="community.html">All channels</a><a href="news.html">News</a><a href="mailto:team@blackarch.org">team@blackarch.org</a>
+    </div>
+  </div>
+  <div class="mega" aria-hidden="true">BLACKARCH</div>
+  <div class="wrap fbase"><span><span itemprop="legalName">BlackArch Linux</span> &copy; 2013-2026</span><span><a href="https://github.com/BlackArch/blackarch-site" target="_blank" rel="noopener">Site source</a> &nbsp;/&nbsp; <a href="gpgkeys/">GPG keys</a></span></div>
+</footer>
+<script src="js/ba.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/ba-home.js"></script>
 </body>
 </html>
