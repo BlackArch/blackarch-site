@@ -1,10 +1,17 @@
 #!/bin/sh
 
-./update-tools.sh
-./generate-site.sh
-./sync.sh
-mv google522f29024a3304e0.html google522f29024a3304e0
-mv googlea063d1e60a98555c.html googlea063d1e60a98555c
-rm *.html
-mv google522f29024a3304e0 google522f29024a3304e0.html
-mv googlea063d1e60a98555c googlea063d1e60a98555c.html
+set -e
+
+DEST="${DEST:-blackarch.org:/var/www/blackarch/}"
+
+cd "$(dirname "$0")/.."
+[ -d blackarch-website ] || git clone https://github.com/BlackArch/blackarch-website.git
+cd blackarch-website
+
+git checkout -q -- src/data/tools
+git clean -fdq src/data/tools
+git pull --ff-only
+pnpm install --frozen-lockfile
+pnpm sync:tools
+pnpm build
+rsync --chmod "a+rX,ug+w" -avzzl src/.vitepress/dist/ "$DEST"
