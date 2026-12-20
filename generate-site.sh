@@ -58,6 +58,15 @@ export SLIM_CHECKSUM="$(cat checksums/slim64iso)"
 export NET_CHECKSUM="$(cat checksums/net64iso)"
 export OVA_CHECKSUM="$(cat checksums/ova)"
 
+# js/tools.js: compact tool index used by the home page (search + constellation)
+awk -F'|' 'BEGIN { printf "window.TOOLS=["; n = 0 }
+NF >= 5 {
+  for (i = 1; i <= 5; i++) { gsub(/^[ \t]+|[ \t]+$/, "", $i); gsub(/"/, "\\\"", $i) }
+  sub(/^blackarch-/, "", $4)
+  printf "%s[\"%s\",\"%s\",\"%s\",\"%s\",\"%s\"]", (n++ ? "," : ""), $1, $2, $3, $4, $5
+}
+END { print "];" }' data/tools > js/tools.js
+
 for i in generators/*.sh ; do
   echo "[*] generating: ${i}"
   sh $i > $(basename $i .sh)
